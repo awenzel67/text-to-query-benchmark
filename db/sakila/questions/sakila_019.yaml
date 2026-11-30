@@ -9,6 +9,7 @@ js_ref: |
       }).map( customer =>{
          result=customer.Rentals.filter( rental => (!rental.Return_Date) || rental.Return_Date=='').map(rental=>rental.Film_Title);
       });
+      result=result.length==0
             
 sql_ref: |
    select film.title from 
