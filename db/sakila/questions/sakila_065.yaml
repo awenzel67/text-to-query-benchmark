@@ -1,6 +1,6 @@
 category: [variant,aggregate,groupby,orderby,limit,join,sqljoin,complex]
 database: sakila
-question: Which actor's films have the highest number of rentals in the database?
+question: Which actor's (use their full names) films have the highest number of rentals in the database?
 js_ref: |  
       let result=[];
       let filmCountRental=new Map();
