@@ -1,6 +1,6 @@
 category: [aggregate,groupby,orderby,limit,join,sqljoin,complex]
 database: sakila
-question: Movies of which actor respective actors are rented most?
+question: Movies of which actor respective actors (use their full names) are rented most?
 js_ref: |  
       let result=[];
       let filmCountRental=new Map();
