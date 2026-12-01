@@ -1,6 +1,6 @@
 category: [extra,filter]
 database: sakila
-question: Give me all films containing Behind the Scenes in special features.
+question: Give me the title of all films containing Behind the Scenes in special features.
 js_ref: |  
       let result= data.films.filter(
       film => film.Special_Features.includes('Behind the Scenes')
