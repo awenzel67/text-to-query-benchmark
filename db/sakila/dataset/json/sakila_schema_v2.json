@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sakila Data Schema",
+  "description": "JSON Schema for DVD rental data",
+  "type": "object",
+  "properties": {
+    "films": {
+      "type": "array",
+      "description": "List of film records in the catalog",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Actors": {
+            "type": "array",
+            "description": "List of actors credited in the film",
+            "items": {
+              "type": "object",
+              "properties": {
+                "First_name": {
+                  "type": "string",
+                  "description": "Given name of the actor"
+                },
+                "Last_name": {
+                  "type": "string",
+                  "description": "Family name of the actor"
+                },
+                "actorId": {
+                  "type": "integer",
+                  "description": "Unique identifier for the actor"
+                }
+              },
+              "required": ["First_name", "Last_name", "actorId"]
+            }
+          },
+          "Category": {
+            "type": "string",
+            "description": "Genre or category of the film"
+          },
+          "Description": {
+            "type": "string",
+            "description": "Synopsis or plot summary of the film"
+          },
+          "Length": {
+            "type": "integer",
+            "description": "Runtime of the film in minutes"
+          },
+          "Rating": {
+            "type": "string",
+            "description": "Age or content rating of the film (e.g., G, PG, PG-13, R, NC-17)"
+          },
+          "Rental_Duration": {
+            "type": "integer",
+            "description": "Allowed rental period in days"
+          },
+          "Replacement_Cost": {
+            "type": "number",
+            "description": "Amount charged to replace a lost or unreturned copy of the film"
+          },
+          "Special_Features": {
+            "type": "string",
+            "description": "Bonus content or special features included with the film"
+          },
+          "Title": {
+            "type": "string",
+            "description": "Title of the film"
+          },
+          "filmId": {
+            "type": "integer",
+            "description": "Unique identifier for the film"
+          }
+        },
+        "required": ["Actors", "Category", "Description", "Length", "Rating", "Rental_Duration", "Replacement_Cost", "Special_Features", "Title", "filmId"]
+      }
+    },
+    "customers": {
+      "type": "array",
+      "description": "List of customer records",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Address": {
+            "type": "string",
+            "description": "Street address of the customer"
+          },
+          "City": {
+            "type": "string",
+            "description": "City of the customer's address"
+          },
+          "Country": {
+            "type": "string",
+            "description": "Country of the customer's address"
+          },
+          "District": {
+            "type": "string",
+            "description": "Region, state, or district of the customer's address"
+          },
+          "First_Name": {
+            "type": "string",
+            "description": "Given name of the customer"
+          },
+          "Last_Name": {
+            "type": "string",
+            "description": "Family name of the customer"
+          },
+          "Phone": {
+            "type": "string",
+            "description": "Contact phone number of the customer"
+          },
+          "Rentals": {
+            "type": "array",
+            "description": "Rental transactions associated with the customer",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Film_Title": {
+                  "type": "string",
+                  "description": "Title of the rented film"
+                },
+                "Payments": {
+                  "type": "array",
+                  "description": "Payment records associated with this rental",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "Amount": {
+                        "type": "number",
+                        "description": "Payment amount"
+                      },
+                      "Payment_Date": {
+                        "type": "string",
+                        "description": "ISO 8601 date and time when the payment was recorded",
+                        "format": "date-time"
+                      },
+                      "Payment_Id": {
+                        "type": "integer",
+                        "description": "Unique identifier for the payment"
+                      }
+                    },
+                    "required": ["Amount", "Payment_Date", "Payment_Id"]
+                  }
+                },
+                "Rental_Date": {
+                  "type": "string",
+                  "description": "ISO 8601 date and time when the film was rented",
+                  "format": "date-time"
+                },
+                "Return_Date": {
+                  "type": [ "string", "null" ],
+                  "description": "ISO 8601 date and time when the film was returned, or null if not yet returned",
+                  "format": "date-time"
+                },
+                "filmId": {
+                  "type": "integer",
+                  "description": "Unique identifier of the rented film"
+                },
+                "rentalId": {
+                  "type": "integer",
+                  "description": "Unique identifier for the rental"
+                },
+                "staffId": {
+                  "type": "integer",
+                  "description": "Unique identifier of the staff member who processed the rental"
+                }
+              },
+              "required": ["Film_Title", "Payments", "Rental_Date", "Return_Date", "filmId", "rentalId", "staffId"]
+            }
+          },
+          "customerId": {
+            "type": "integer",
+            "description": "Unique identifier for the customer"
+          }
+        },
+        "required": ["Address", "City", "Country", "District", "First_Name", "Last_Name", "Phone", "Rentals", "customerId"]
+      }
+    },
+    "stores": {
+      "type": "array",
+      "description": "List of store locations",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Address": {
+            "type": "string",
+            "description": "Street address of the store"
+          },
+          "City": {
+            "type": "string",
+            "description": "City where the store is located"
+          },
+          "Country": {
+            "type": "string",
+            "description": "Country where the store is located"
+          },
+          "Inventory": {
+            "type": "array",
+            "description": "Individual film copies tracked in the store's inventory",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Film_Title": {
+                  "type": "string",
+                  "description": "Title of the film in inventory"
+                },
+                "filmId": {
+                  "type": "integer",
+                  "description": "Unique identifier of the film"
+                },
+                "inventoryId": {
+                  "type": "integer",
+                  "description": "Unique identifier for the inventory item"
+                }
+              },
+              "required": ["Film_Title", "filmId", "inventoryId"]
+            }
+          },
+          "Manager_First_Name": {
+            "type": "string",
+            "description": "Given name of the store manager"
+          },
+          "Manager_Last_Name": {
+            "type": "string",
+            "description": "Family name of the store manager"
+          },
+          "Phone": {
+            "type": "string",
+            "description": "Contact phone number for the store"
+          },
+          "Staff": {
+            "type": "array",
+            "description": "List of staff members assigned to the store",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Address": {
+                  "type": "string",
+                  "description": "Street address of the staff member"
+                },
+                "City": {
+                  "type": "string",
+                  "description": "City of the staff member's address"
+                },
+                "Country": {
+                  "type": "string",
+                  "description": "Country of the staff member's address"
+                },
+                "First_Name": {
+                  "type": "string",
+                  "description": "Given name of the staff member"
+                },
+                "Last_Name": {
+                  "type": "string",
+                  "description": "Family name of the staff member"
+                },
+                "Phone": {
+                  "type": "string",
+                  "description": "Contact phone number of the staff member"
+                },
+                "staffId": {
+                  "type": "integer",
+                  "description": "Unique identifier for the staff member"
+                }
+              },
+              "required": ["Address", "City", "Country", "First_Name", "Last_Name", "Phone", "staffId"]
+            }
+          },
+          "storeId": {
+            "type": "integer",
+            "description": "Unique identifier for the store"
+          },
+          "managerStaffId": {
+            "type": "integer",
+            "description": "Unique identifier of the staff member managing the store"
+          }
+        },
+        "required": ["Address", "City", "Country", "Inventory", "Manager_First_Name", "Manager_Last_Name", "Phone", "Staff", "storeId", "managerStaffId"]
+      }
+    }
+  }
+}
