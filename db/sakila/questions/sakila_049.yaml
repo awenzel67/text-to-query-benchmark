@@ -1,4 +1,4 @@
-category: [none,aggregate,filter,projection,join,sqljoin,groupby,complex]
+category: [none,aggregate,filter,projection,join,sqljoin,complex]
 database: sakila
 question: What is the best-selling film in the New Adult category?
 
