@@ -4,47 +4,6 @@ A paired benchmark dataset for evaluating **Text-to-SQL** and **Text-to-JavaScri
 
 This repository (`awenzel67/text-to-query-benchmark`) provides two contrasting datasets—one deeply nested document hierarchy (`company`) and one classic relational schema (`sakila`)—each available as both a **JSON file** (with JSON Schema) and an **SQLite database** (with SQL dump), accompanied by **100 natural-language benchmark questions per dataset** (200 questions in total) with reference SQL queries and JavaScript expressions.
 
----
-
-## Repository Structure
-
-```text
-text-to-query-benchmark/
-├── db/
-│   ├── company/
-│   │   ├── dataset/
-│   │   │   ├── json/
-│   │   │   │   ├── 500 KB_V3.json                    # Full JSON dataset (201 employees)
-│   │   │   │   └── employeeSchemaDescription_V3.json # JSON Schema with field descriptions
-│   │   │   └── sqlite/
-│   │   │       ├── employee.db                       # SQLite database (18 normalized tables)
-│   │   │       └── employee.sql                      # SQL dump of employee.db
-│   │   └── questions/
-│   │       └── company_001.yaml ... company_100.yaml # 100 benchmark questions
-│   └── sakila/
-│       ├── dataset/
-│       │   ├── json/
-│       │   │   ├── sakila.json                       # Full JSON dataset
-│       │   │   ├── sakiila_sample.json               # Minimal sample (1 film, 1 customer, 1 store)
-│       │   │   ├── sakila_schema.json                # JSON Schema (v1)
-│       │   │   ├── sakila_schema_v2.json             # JSON Schema (v2, expanded descriptions)
-│       │   │   └── README.md                         # Attribution for the Sakila JSON port
-│       │   └── sqlite/
-│       │       ├── sakila_master.db                  # SQLite database (16 tables, 5 views)
-│       │       ├── sakalia.sql                       # SQL dump of sakila_master.db
-│       │       ├── README.md                         # SQLite3 Sakila port documentation
-│       │       └── LICENSE                           # BSD 3-Clause License for the SQLite port
-│       └── questions/
-│           └── sakila_001.yaml ... sakila_100.yaml   # 100 benchmark questions
-├── test_query.ipynb                                  # Interactive notebook for testing queries
-├── LICENSE                                           # MIT License
-└── README.md
-```
-
-> **Note on filenames:** Keep the exact filenames when scripting against this repository (for example, `500 KB_V3.json` contains a space, and `sakiila_sample.json` / `sakalia.sql` retain their original spellings).
-
----
-
 ## Datasets
 
 | Dataset | Origin | JSON File | JSON Schema | SQLite Database | SQLite Tables | Questions |
