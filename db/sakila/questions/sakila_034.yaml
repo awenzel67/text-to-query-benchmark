@@ -1,4 +1,4 @@
-category: [none]
+category: [none,aggregate,filter]
 database: sakila
 question: How many movies are rented at date 2001-02-14?
 js_ref: |  

@@ -1,4 +1,4 @@
-category: [none,aggregate,limit,join,sqljoin,complex]
+category: [none,aggregate,filter,limit,join,sqljoin,complex]
 database: sakila
 question: Movies of which actor respective actors are rented most from custumers from city Birkenwerder?
 js_ref: |  

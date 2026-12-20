@@ -1,4 +1,4 @@
-category: [none,aggregate,groupby,sqljoin]
+category: [none,aggregate,filter,groupby,sqljoin]
 database: sakila
 question: Give me the annual revenue of the movie 'YENTL BERLIN'.
 js_ref: |  

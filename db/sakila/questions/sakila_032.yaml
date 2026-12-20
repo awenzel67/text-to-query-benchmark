@@ -1,4 +1,4 @@
-category: [none]
+category: [none,filter]
 database: sakila
 question: In wich description of a film the word Mülleimer occurs?
 js_ref: |  

@@ -1,4 +1,4 @@
-category: [aggregate,groupby,sqljoin]
+category: [aggregate,filter,groupby,sqljoin]
 database: sakila
 question: Give me the anaual revenues auf movie 'YENTL IDAHO'.
 js_ref: |  

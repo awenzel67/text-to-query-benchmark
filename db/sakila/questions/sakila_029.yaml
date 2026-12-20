@@ -1,4 +1,4 @@
-category: [none,aggregate,sqljoin]
+category: [none,aggregate,filter,sqljoin]
 database: sakila
 question: How many films are in the inventory at adresses 'Dietzgenstraße 46'?
 js_ref: |

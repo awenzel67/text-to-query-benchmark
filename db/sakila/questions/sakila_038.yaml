@@ -1,4 +1,4 @@
-category: [none,aggegate]
+category: [none,aggegate,filter]
 database: sakila
 question: How many copies of movies with actor 'ANDREAS KEITEL' are available in all stores together?
 js_ref: |  

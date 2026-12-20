@@ -1,4 +1,4 @@
-category: [filter,projection,sqljoin]
+category: [filter,aggregate,projection,sqljoin]
 database: sakila
 question: Which films are available most in the stores?
 

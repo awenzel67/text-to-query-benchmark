@@ -1,4 +1,4 @@
-category: [none,aggregate,groupby,complex]
+category: [none,aggregate,filter,groupby,complex]
 database: sakila
 question: I need a table showing the monthly customer count and revenue for 2024.
 
