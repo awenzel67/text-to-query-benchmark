@@ -15,22 +15,19 @@ This repository (`awenzel67/text-to-query-benchmark`) provides two contrasting d
 
 Based on the *"500 KB 10 Level Formatted"* sample from [sample.json-format.com](https://sample.json-format.com/), representing employee records with deeply nested hierarchical attributes.
 
-* **JSON representation (`500 KB_V3.json`):** A single top-level `employees` array containing **201** employee objects nested up to 13 levels deep:
-  * `employees[]` → `id`, `name`, `profile`
-  * `profile.contact` → `email`, `phone`, `address` (`street`, `city`, `location` → `state`, `country`, `geo` → `lat`, `long`, `timezone` → `name`, `utc_offset`)
-  * `profile.projects[]` → `id`, `name`, `tasks[]` → `id`, `description`, `assignedTo` (`id`, `name`, `skills` → `primary`, `secondary[]`, `experience` → `years`, `domains[]`, `certifications` → `current[]`, `expired[]`, `meta` → `verified`, `lastUpdated`)
-* **SQLite representation (`employee.db` / `employee.sql`):** A fully normalized relational model split across **18 tables** (`employees`, `profile`, `contact`, `address`, `location`, `geo`, `timezone`, `projects`, `tasks`, `assignedTo`, `skills`, `secondary`, `experience`, `domains`, `certifications`, `current`, `expired`, `meta`) linked via foreign keys.
+* **JSON representation (`500 KB_V3.json`):** A single top-level `employees` array containing **201** employee objects nested up to 13 levels deep.
+* **SQLite representation (`employee.db` / `employee.sql`):** A fully normalized relational model split across **18 tables**, linked via foreign keys.
 
 ### 2. `sakila`
 
 Based on the well-known **MySQL Sakila** DVD rental store sample database.
 
 * **JSON representation (`sakila.json`):** Denormalized document model (from the MongoDB port) with three top-level arrays:
-  * `films` (1,000 films, each with embedded `Actors[]`, `Category`, `Description`, `Length`, `Rating`, `Rental_Duration`, `Replacement_Cost`, `Special_Features`, `Title`, `filmId`)
+  * `films` (1,000 films)
   * `customers` (599 customers, each with address fields and embedded `Rentals[]`, where each rental contains embedded `Payments[]`)
   * `stores` (2 stores, each with manager details, embedded `Inventory[]`, and embedded `Staff[]`)
   * Also includes `sakiila_sample.json` (1 film, 1 customer, 1 store) for quick inspection or few-shot prompting, plus `sakila_schema.json` and `sakila_schema_v2.json` (with more detailed field descriptions).
-* **SQLite representation (`sakila_master.db` / `sakalia.sql`):** Standard normalized SQLite3 port with **16 tables** (`actor` [200], `address` [603], `category` [16], `city` [600], `country` [109], `customer` [599], `film` [1,000], `film_actor` [5,462], `film_category` [1,000], `film_text` [0], `inventory` [4,581], `language` [6], `payment` [16,049], `rental` [16,044], `staff` [2], `store` [2]), **5 views**, and **30 triggers**.
+* **SQLite representation (`sakila_master.db` / `sakalia.sql`):** Standard normalized SQLite3 port with **16 tables**, **5 views**, and **30 triggers**.
 
 ---
 
